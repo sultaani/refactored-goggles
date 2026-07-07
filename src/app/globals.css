@@ -1,0 +1,167 @@
+@import url("https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&family=Source+Sans+3:wght@300;400;500;600;700&display=swap");
+@import "tailwindcss";
+
+/* ===================================================================
+   KOGI MIST — Civic Clarity Design System v3.0
+   Government/Public Service profile: high-contrast navy + blue,
+   Lexend/Source Sans 3 pairing, no gradients, no ornamentation.
+   =================================================================== */
+
+:root {
+  /* ── Primary (institutional navy — header, footer, primary actions) ── */
+  --primary:          #0F172A;
+  --primary-light:    #334155;
+  --primary-pale:     #E8ECF1;
+
+  /* ── Accent (single accent — links, CTAs, active states) ── */
+  --accent:           #0369A1;
+  --accent-light:     #7DD3FC;
+
+  /* ── Legacy aliases kept for compatibility — same accent blue ── */
+  --blue-dark:        #0369A1;
+  --blue-mid:         #0284C7;
+  --blue-light:       #7DD3FC;
+  --accent-gold:      #0369A1; /* deprecated name, now points to accent blue */
+
+  /* ── Status (semantic only — not decorative) ── */
+  --accent-green:     #15803D;
+  --destructive:      #DC2626;
+
+  /* ── Neutral palette ── */
+  --bg-light:         #F8FAFC;
+  --white:            #FFFFFF;
+  --ink:              #0F172A;
+  --muted-dark:       #475569;
+  --muted:            #64748B;
+  --divider:          #E2E8F0;
+
+  /* ── Semantic aliases ── */
+  --background:       var(--bg-light);
+  --surface:          var(--white);
+  --foreground:       var(--ink);
+  --border:           var(--divider);
+
+  /* ── Spacing tokens ── */
+  --space-xs:  8px;
+  --space-sm:  16px;
+  --space-md:  32px;
+  --space-lg:  64px;
+  --space-xl:  96px;
+
+  /* ── IST pattern — kept subtle, never decorative-dominant ── */
+  --pattern-opacity: 0.04;
+
+  /* ── Shadows — flat-first, used sparingly ── */
+  --shadow-sm: 0 1px 2px rgba(15,23,42,0.06);
+  --shadow-md: 0 2px 8px rgba(15,23,42,0.08);
+}
+
+/* ── Register with Tailwind v4 ── */
+@theme inline {
+  --color-primary:       var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-primary-pale:  var(--primary-pale);
+  --color-accent:        var(--accent);
+  --color-accent-light:  var(--accent-light);
+  --color-blue-dark:     var(--blue-dark);
+  --color-blue-mid:      var(--blue-mid);
+  --color-blue-light:    var(--blue-light);
+  --color-accent-gold:   var(--accent-gold);
+  --color-accent-green:  var(--accent-green);
+  --color-destructive:   var(--destructive);
+  --color-bg-light:      var(--bg-light);
+  --color-white:         var(--white);
+  --color-ink:           var(--ink);
+  --color-muted:         var(--muted);
+  --color-muted-dark:    var(--muted-dark);
+  --color-divider:       var(--divider);
+  --color-background:    var(--background);
+  --color-surface:       var(--surface);
+  --color-foreground:    var(--foreground);
+  --color-border:        var(--border);
+
+  --font-sans:    "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Lexend", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:    ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --animate-fadeIn:    fadeIn 0.2s ease-out;
+  --animate-slideDown: slideDown 0.15s ease-out;
+}
+
+/* ── Base ── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-light);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* ── Accessible focus ring — 3px, always visible on keyboard nav ── */
+*:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Skip link — visually hidden until focused */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--primary);
+  color: var(--white);
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.skip-link:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+}
+
+::selection {
+  background: var(--primary-pale);
+  color: var(--ink);
+}
+
+/* ── Keyframes ── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Top progress bar ── */
+.nprogress-bar {
+  background: var(--accent);
+  height: 3px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+}
